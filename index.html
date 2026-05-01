@@ -41,19 +41,22 @@ let turn = null; // 1 = Link, 2 = Rargh
 
 const cards = [
 
-...Array(20).fill({type:"action", name:"Sip", effect:"Take a sip."}),
-...Array(10).fill({type:"action", name:"Half", effect:"Take a half."}),
-...Array(8).fill({type:"action", name:"Shot", effect:"Take a shot."}),
-...Array(5).fill({type:"action", name:"Michael Buble", effect:"Sing then take a shot."}),
-...Array(4).fill({type:"action", name:"DDS", effect:"2 quick shots."}),
-...Array(3).fill({type:"action", name:"Gmaul", effect:"2 instant shots."}),
-...Array(2).fill({type:"action", name:"Dclaw", effect:"4 shots."}),
-{type:"action", name:"Sockie", effect:"Finish your drink."},
+...Array(25).fill({type:"action", name:"Sip", effect:"Take a sip."}),
+...Array(20).fill({type:"action", name:"Half", effect:"Take a half."}),
+...Array(15).fill({type:"action", name:"Shot", effect:"Take a shot."}),
+...Array(8).fill({type:"action", name:"Michael Buble", effect:"Buble"}),
+...Array(3).fill({type:"action", name:"DDS", effect:"DDS"}),
+...Array(3).fill({type:"action", name:"Gmaul", effect:"Gmaul"}),
+...Array(1).fill({type:"action", name:"Dclaw", effect:"THE CLAWWWW"}),
+...Array(1).fill({type:"action", name:"Sockie", effect:"SOCKIE"}),
 
-...Array(6).fill({type:"modifier", name:"Double", effect:"Double the current action."}),
-...Array(6).fill({type:"modifier", name:"Half", effect:"Halve the current action."}),
-...Array(5).fill({type:"modifier", name:"Negate", effect:"Cancel the current action or modifier."}),
-...Array(5).fill({type:"modifier", name:"Transfer", effect:"Send the action to your opponent."})
+
+...Array(5).fill({type:"modifier", name:"Double", effect:"If the next card is an action, double it."}),
+...Array(5).fill({type:"modifier", name:"Half", effect:"If the next card is an action, half it."}),
+...Array(5).fill({type:"modifier", name:"Negate Action", effect:"If the next card is an action, it is negated."}),
+...Array(5).fill({type:"modifier", name:"Negate Modifier", effect:"Negate an opponents modifier."}),
+...Array(1).fill({type:"modifier", name:"Willie", effect:"Your opponent must take a shot. No modifiers allowed."}),
+...Array(5).fill({type:"modifier", name:"Transfer", effect:"If the next card is an action, it goes to your opponent."})
 ];
 
 function startGame(player) {
