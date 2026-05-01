@@ -17,7 +17,9 @@ button { padding:12px 20px; margin:10px; font-size:16px; }
 <body>
 <h1>OSRS Drinking Duel</h1>
 <p>£5 Donation = Next Turn</p>
-<h2 id="turn">Turn: Link</h2>
+<h2 id="turn">Turn: Not Started</h2>
+<button onclick="startGame(1)">Link Starts</button>
+<button onclick="startGame(2)">Rargh Starts</button>
 <button onclick="drawCard()">Draw Card</button>
 <div id="card"></div>
 
@@ -33,18 +35,18 @@ button { padding:12px 20px; margin:10px; font-size:16px; }
 </div>
 
 <script>
-let turn = 1; // 1 = Link, 2 = Rargh
+let turn = null; // 1 = Link, 2 = Rargh
 
 const cards = [
 
 ...Array(20).fill({type:"action", name:"Sip", effect:"Take a sip."}),
 ...Array(10).fill({type:"action", name:"Half", effect:"Take a half."}),
 ...Array(8).fill({type:"action", name:"Shot", effect:"Take a shot."}),
-...Array(5).fill({type:"action", name:"Michael Buble", effect:"Sing then take a shot."}),
-...Array(4).fill({type:"action", name:"DDS", effect:"2 quick shots."}),
-...Array(3).fill({type:"action", name:"Gmaul", effect:"2 instant shots."}),
-...Array(2).fill({type:"action", name:"Dclaw", effect:"4 shots."}),
-{type:"action", name:"Sockie", effect:"Finish your drink."},
+...Array(5).fill({type:"action", name:"Michael Buble", effect:"MICHAEL BUBLE"}),
+...Array(4).fill({type:"action", name:"DDS", effect:"DDS"}),
+...Array(3).fill({type:"action", name:"Gmaul", effect:"GMAUL"}),
+...Array(2).fill({type:"action", name:"Dclaw", effect:"DCLAW"}),
+{type:"action", name:"Sockie", effect:"SOCKIE"},
 
 ...Array(6).fill({type:"modifier", name:"Double"}),
 ...Array(6).fill({type:"modifier", name:"Half"}),
@@ -52,7 +54,16 @@ const cards = [
 ...Array(5).fill({type:"modifier", name:"Transfer"})
 ];
 
+function startGame(player) {
+  turn = player;
+  document.getElementById("turn").innerText = "Turn: " + (turn === 1 ? "Link" : "Rargh");
+}
+
 function drawCard() {
+  if (turn === null) {
+    alert("Select who starts first!");
+    return;
+  }
   const card = cards[Math.floor(Math.random() * cards.length)];
 
   if (card.type === "action") {
