@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>OSRS Drinking Duel</title>
+<style>
+body { font-family: Arial; background:#111; color:white; text-align:center; }
+.container { display:flex; justify-content:space-around; margin-top:20px; }
+.player { width:40%; border:1px solid #444; padding:10px; border-radius:10px; }
+.card { border:1px solid #444; padding:15px; margin:15px; border-radius:10px; font-size:18px; }
+.action { background:#1f3a5f; }
+.modifier { background:#5f3a1f; cursor:pointer; }
+button { padding:12px 20px; margin:10px; font-size:16px; }
+.mod-slot { border:1px dashed #666; margin:5px; padding:8px; border-radius:6px; }
+</style>
+</head>
+<body>
+<h1>OSRS Drinking Duel</h1>
+<p>£5 Donation = Next Turn</p>
+<h2 id="turn">Turn: Link</h2>
+<button onclick="drawCard()">Draw Card</button>
+<div id="card"></div>
+
+<div class="container">
+  <div class="player">
+    <h3>Link Modifiers</h3>
+    <div id="p1mods"></div>
+  </div>
+  <div class="player">
+    <h3>Rargh Modifiers</h3>
+    <div id="p2mods"></div>
+  </div>
+</div>
+
+<script>
+let turn = 1; // 1 = Link, 2 = Rargh
+
+const cards = [
+
+...Array(20).fill({type:"action", name:"Sip", effect:"Take a sip."}),
+...Array(10).fill({type:"action", name:"Half", effect:"Take a half."}),
+...Array(8).fill({type:"action", name:"Shot", effect:"Take a shot."}),
+...Array(5).fill({type:"action", name:"Michael Buble", effect:"Sing then take a shot."}),
+...Array(4).fill({type:"action", name:"DDS", effect:"2 quick shots."}),
+...Array(3).fill({type:"action", name:"Gmaul", effect:"2 instant shots."}),
+...Array(2).fill({type:"action", name:"Dclaw", effect:"4 shots."}),
+{type:"action", name:"Sockie", effect:"Finish your drink."},
+
+...Array(6).fill({type:"modifier", name:"Double"}),
+...Array(6).fill({type:"modifier", name:"Half"}),
+...Array(5).fill({type:"modifier", name:"Negate"}),
+...Array(5).fill({type:"modifier", name:"Transfer"})
+];
+
+function drawCard() {
+  const card = cards[Math.floor(Math.random() * cards.length)];
+
+  if (card.type === "action") {
+    document.getElementById("card").innerHTML =
+      `<div class='card action'><h3>${card.name}</h3><p>${card.effect}</p></div>`;
+  } else {
+    addModifier(card);
+    document.getElementById("card").innerHTML =
+      `<div class='card modifier'><h3>${card.name}</h3><p>Stored as modifier</p></div>`;
+  }
+
+  turn = turn === 1 ? 2 : 1;
+  document.getElementById("turn").innerText = "Turn: " + (turn === 1 ? "Link" : "Rargh");
+}
+
+function addModifier(card) {
+  const container = turn === 1 ? document.getElementById("p1mods") : document.getElementById("p2mods");
+
+  const div = document.createElement("div");
+  div.className = "mod-slot";
+  div.innerText = card.name;
+
+  div.onclick = () => {
+    div.remove();
+  };
+
+  container.appendChild(div);
+}
+</script>
+</body>
+</html>
