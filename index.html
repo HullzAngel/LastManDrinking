@@ -50,10 +50,10 @@ const cards = [
 ...Array(2).fill({type:"action", name:"Dclaw", effect:"4 shots."}),
 {type:"action", name:"Sockie", effect:"Finish your drink."},
 
-...Array(6).fill({type:"modifier", name:"Double"}),
-...Array(6).fill({type:"modifier", name:"Half"}),
-...Array(5).fill({type:"modifier", name:"Negate"}),
-...Array(5).fill({type:"modifier", name:"Transfer"})
+...Array(6).fill({type:"modifier", name:"Double", effect:"Double the current action."}),
+...Array(6).fill({type:"modifier", name:"Half", effect:"Halve the current action."}),
+...Array(5).fill({type:"modifier", name:"Negate", effect:"Cancel the current action or modifier."}),
+...Array(5).fill({type:"modifier", name:"Transfer", effect:"Send the action to your opponent."})
 ];
 
 function startGame(player) {
@@ -80,7 +80,7 @@ function drawCard() {
   } else {
     addModifier(card);
     document.getElementById("card").innerHTML =
-      `<div class='card modifier'><h3>${card.name}</h3><p>Stored as modifier</p></div>`;
+      `<div class='card modifier'><h3>${card.name}</h3><p>${card.effect}</p><p><i>Stored as modifier</i></p></div>`;
   }
 
   turn = turn === 1 ? 2 : 1;
@@ -92,7 +92,7 @@ function addModifier(card) {
 
   const div = document.createElement("div");
   div.className = "mod-slot";
-  div.innerText = card.name;
+  div.innerText = card.name + " - " + card.effect;
 
   div.onclick = () => {
     div.remove();
